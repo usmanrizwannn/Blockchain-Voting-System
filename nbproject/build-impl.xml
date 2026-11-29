@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+*** GENERATED FROM project.properties - DO NOT EDIT  ***
+***         This file will be regenerated.            ***
+-->
+<project name="BlockchainVotingSystem-impl" basedir="..">
+    <fail message="Please build using Ant 1.8.0 or higher." unless="ant.version"/>
+
+    <property file="nbproject/private/config.properties"/>
+    <property file="nbproject/private/${config}.properties"/>
+    <property file="nbproject/private/private.properties"/>
+    <property file="nbproject/${config}.properties"/>
+    <property file="nbproject/project.properties"/>
+
+    <!-- Directories -->
+    <property name="src.dir"                    value="src"/>
+    <property name="build.dir"                  value="build"/>
+    <property name="build.classes.dir"          value="${build.dir}/classes"/>
+    <property name="dist.dir"                   value="dist"/>
+    <property name="dist.jar"                   value="${dist.dir}/BlockchainVotingSystem.jar"/>
+    <property name="main.class"                 value="voting.Main"/>
+    <property name="javac.source"               value="11"/>
+    <property name="javac.target"               value="11"/>
+    <property name="source.encoding"            value="UTF-8"/>
+    <property name="run.workdir"                value="${basedir}"/>
+
+    <!-- Default target -->
+    <target name="default" depends="run" description="Build and run the project."/>
+
+    <!-- Clean -->
+    <target name="clean" description="Clean build and dist directories.">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <!-- Init -->
+    <target name="init">
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <!-- Compile -->
+    <target name="compile" depends="init" description="Compile the project sources.">
+        <javac
+            srcdir="${src.dir}"
+            destdir="${build.classes.dir}"
+            source="${javac.source}"
+            target="${javac.target}"
+            encoding="${source.encoding}"
+            debug="true"
+            includeantruntime="false">
+            <classpath>
+                <pathelement path="${build.classes.dir}"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <!-- JAR -->
+    <target name="jar" depends="compile" description="Package the project into a JAR.">
+        <jar destfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <!-- Run -->
+    <target name="run" depends="compile" description="Run the project.">
+        <java
+            classname="${main.class}"
+            fork="true"
+            dir="${run.workdir}">
+            <classpath>
+                <pathelement path="${build.classes.dir}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <!-- Run JAR -->
+    <target name="run-jar" depends="jar" description="Run the packaged JAR.">
+        <java jar="${dist.jar}" fork="true" dir="${run.workdir}"/>
+    </target>
+
+    <!-- Debug (used by NetBeans debugger) -->
+    <target name="debug" depends="compile" description="Debug the project.">
+        <java
+            classname="${main.class}"
+            fork="true"
+            dir="${run.workdir}">
+            <jvmarg value="-Xdebug"/>
+            <jvmarg value="-Xnoagent"/>
+            <jvmarg value="-Djava.compiler=none"/>
+            <jvmarg value="-Xrunjdwp:transport=dt_socket,address=${jpda.address},server=n,suspend=y"/>
+            <classpath>
+                <pathelement path="${build.classes.dir}"/>
+            </classpath>
+        </java>
+    </target>
+</project>
