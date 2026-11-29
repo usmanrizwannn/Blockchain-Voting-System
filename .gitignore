@@ -1,0 +1,12 @@
+# NetBeans generated build and distribution folders
+/build/
+/dist/
+
+# NetBeans local machine-specific settings
+/nbproject/private/
+
+# Compiled Java files
+*.class
+*.jar
+*.war
+*.ear
